@@ -1,7 +1,7 @@
 import threading
 from typing import Annotated, Sequence, TypedDict
 
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
+from langchain_core.messages import BaseMessage, HumanMessage
 from langchain.chat_models import init_chat_model
 from langgraph.graph import END, START, StateGraph, add_messages
 from langgraph.checkpoint.memory import InMemorySaver

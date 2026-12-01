@@ -21,11 +21,11 @@ def multiply(a: float, b: float) -> float:
 system_message: BaseMessage = SystemMessage("""You are a helpful assistant. You have access to tools.
 When the user asks for something, first look if you have a tool that solve that problem""")
 
-human_message: BaseMessage = HumanMessage("Quanto é 3300 vezes 17700?")
+human_message: BaseMessage = HumanMessage("voce sabe quanto é 7 vezes 6")
 
 messages: Sequence[BaseMessage] = [system_message, human_message]
 
-llm = init_chat_model("ollama:llama3.2:3b")
+llm = init_chat_model("ollama:qwen3:4b")
 
 tools: Sequence[BaseTool] = [ multiply ]
 tools_by_name = {tool.name: tool for tool in tools}
@@ -50,5 +50,6 @@ if isinstance(llm_response, AIMessage) and getattr(llm_response, "tool_calls", N
     messages = [*messages, tool_message]
 
     llm_response: AIMessage = llm_with_tools.invoke(messages)
+    messages = [*messages, llm_response]
 
-print(llm_response.content)
+print(messages)
